@@ -13025,6 +13025,19 @@ object StringsA {
         AppLanguage.KOREAN -> "콘솔"
     }
 
+    val keyboardOnEditorTapOnly: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "仅点按输入框时弹出键盘"
+        AppLanguage.ENGLISH -> "Show keyboard only when tapping a text field"
+        AppLanguage.ARABIC -> "إظهار لوحة المفاتيح عند النقر على حقل نص فقط"
+        AppLanguage.PORTUGUESE -> "Mostrar o teclado somente ao tocar em um campo de texto"
+        AppLanguage.SPANISH -> "Mostrar el teclado solo al tocar un campo de texto"
+        AppLanguage.FRENCH -> "Afficher le clavier uniquement au toucher d’un champ de texte"
+        AppLanguage.GERMAN -> "Tastatur nur beim Antippen eines Textfelds öffnen"
+        AppLanguage.RUSSIAN -> "Показывать клавиатуру только при касании поля ввода"
+        AppLanguage.JAPANESE -> "入力欄をタップしたときだけキーボードを表示"
+        AppLanguage.KOREAN -> "입력란을 탭할 때만 키보드 표시"
+    }
+
     val pageZoomLabel: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "页面缩放"
         AppLanguage.ENGLISH -> "Page Zoom"

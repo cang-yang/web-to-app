@@ -9,6 +9,8 @@ A broad set of browser behavior toggles. This card collects the advanced `WebVie
 - **User agent** — the first block of this card. System default, a desktop flavor, or a custom string (`userAgentMode`, `customUserAgent`). Export writes this choice. The HTTP `User-Agent` and `Sec-CH-UA*` stay a pair, including architecture and model. Choosing Custom clears a leftover kernel flavor and turns kernel disguise off, so the typed string is the identity. A desktop flavor also turns desktop mode on.
 - **Desktop mode** — request the desktop site (`desktopMode`). The switch sits on the same block.
 - **Zoom** — enable pinch zoom (`zoomEnabled`).
+- For a value between page zoom presets, enter a whole percentage from 25 to 500 and confirm. For example, `77` sets the initial scale to 77%.
+- **Show keyboard only when tapping a text field** is off by default and requires JavaScript. Turn it on to keep page autofocus from requesting the soft keyboard. Tapping a text field, its label or a rich-text editor restores the site's keyboard mode. This setting does not remove focus or block physical keyboards.
 - **Page zoom** — set an initial whole-page scale per app using a preset (50%–150%) or a custom percentage. System WebView applies the setting before loading the page, even with JavaScript disabled. At a custom scale, WebView sizes the viewport to the app window and the configured zoom takes precedence over custom viewport modes. GeckoView applies the setting through the page's viewport meta tag. Legacy values of `0` use the default of 100%.
 - **Viewport mode** — default or a custom viewport width (`viewportMode`, `customViewportWidth`).
 

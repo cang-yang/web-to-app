@@ -4435,6 +4435,7 @@ private fun WebApp.buildWebViewBehaviorBlock(): WebViewBehaviorBlock {
     return WebViewBehaviorBlock(
     initialScale = webViewConfig.initialScale,
     pageZoomPercent = webViewConfig.pageZoomPercent,
+    keyboardOnEditorTapOnly = webViewConfig.keyboardOnEditorTapOnly,
     viewportMode = webViewConfig.viewportMode.name,
     customViewportWidth = webViewConfig.customViewportWidth,
     newWindowBehavior = webViewConfig.newWindowBehavior.name,

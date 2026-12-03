@@ -42,6 +42,8 @@ class ExportArtifactFilterTest {
 
     @Test
     fun `gecko web extensions only ship with the gecko engine`() {
+        assertThat(editorOnlyAsset("assets/web_extensions/wta_tap_keyboard/policy.js", "WEB", "WEBVIEW")).isFalse()
+        assertThat(editorOnlyAsset("assets/web_extensions/wta_tap_keyboard/activate.js", "WEB", "WEBVIEW")).isTrue()
         val entry = "assets/web_extensions/wta_native_bridge/content_script.js"
         assertThat(editorOnlyAsset(entry, "WEB", "GECKOVIEW")).isFalse()
         assertThat(editorOnlyAsset(entry, "WEB", "WEBVIEW")).isTrue()

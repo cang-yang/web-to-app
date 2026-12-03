@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "WTA Tap Keyboard",
+  "version": "1.0",
+  "browser_specific_settings": { "gecko": { "id": "wta-tap-keyboard@webtoapp" } },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*", "file:///*"],
+    "js": ["policy.js", "activate.js"],
+    "run_at": "document_start",
+    "all_frames": true,
+    "match_about_blank": true
+  }],
+  "permissions": ["nativeMessaging", "nativeMessagingFromContent", "geckoViewAddons"]
+}

@@ -1027,6 +1027,13 @@ fun BrowserAdvancedConfigCard(
                             }
                             WtaSectionDivider()
                             WtaToggleRow(
+                                title = Strings.keyboardOnEditorTapOnly,
+                                checked = config.keyboardOnEditorTapOnly,
+                                enabled = config.javaScriptEnabled,
+                                onCheckedChange = { onConfigChange(config.copy(keyboardOnEditorTapOnly = it)) }
+                            )
+                            WtaSectionDivider()
+                            WtaToggleRow(
                                 title = Strings.fullscreenVideoSetting,
                                 checked = config.fullscreenEnabled,
                                 onCheckedChange = { onConfigChange(config.copy(fullscreenEnabled = it)) }

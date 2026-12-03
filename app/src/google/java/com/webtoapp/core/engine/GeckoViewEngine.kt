@@ -669,6 +669,7 @@ class GeckoViewEngine(
 
     private var nativeBridgeReady = false
     private var tappedLinksReady = true
+    private var tapKeyboardReady = true
     private var pendingLoadUrl: String? = null
     private var pluginsEnabled = false
     private var pluginPayloads: List<com.webtoapp.core.plugin.PluginSession.Resolved> = emptyList()
@@ -2062,7 +2063,7 @@ class GeckoViewEngine(
     }
 
     override fun loadUrl(url: String) {
-        if (!nativeBridgeReady || !tappedLinksReady) {
+        if (!nativeBridgeReady || !tappedLinksReady || !tapKeyboardReady) {
             pendingLoadUrl = url
             return
         }
@@ -2074,6 +2075,21 @@ class GeckoViewEngine(
         nativeBridgeReady = nativeBridge == null
         val config = lastConfig
         tappedLinksReady = config?.openTappedLinksInBrowser != true
+        tapKeyboardReady = config?.keyboardOnEditorTapOnly != true || !config.javaScriptEnabled
+        if (!tapKeyboardReady) {
+            fun ready() {
+                if (session !== target) return
+                tapKeyboardReady = true
+                loadPendingUrl(target)
+            }
+            GeckoTapKeyboardExtension.prepare(runtime, target) { session === target }.accept(
+                { ready() },
+                { error ->
+                    AppLogger.w(TAG, "Unable to initialize tap keyboard policy: ${error?.message}")
+                    ready()
+                }
+            )
+        }
         nativeBridge?.let {
             bindNativeBridge(target, it)
             whenNativeBridgeReady(target) {
@@ -2101,7 +2117,7 @@ class GeckoViewEngine(
     }
 
     private fun loadPendingUrl(target: GeckoSession) {
-        if (!nativeBridgeReady || !tappedLinksReady) return
+        if (!nativeBridgeReady || !tappedLinksReady || !tapKeyboardReady) return
         val url = pendingLoadUrl
         pendingLoadUrl = null
         if (!url.isNullOrEmpty()) target.loadUri(url)

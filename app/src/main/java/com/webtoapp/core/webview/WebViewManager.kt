@@ -55,6 +55,12 @@ class WebViewManager(
     private val blobCacheHookHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
     private val cloudflareCompatScriptHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
     private val imageRepairScriptHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
+    private val tapKeyboardHandlers = java.util.WeakHashMap<WebView, ScriptHandler?>()
+    private val tapKeyboardScript by lazy {
+        val policy = context.assets.open("web_extensions/wta_tap_keyboard/policy.js")
+            .bufferedReader().use { it.readText() }
+        "($policy)();"
+    }
     private val backStateGuardScriptHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
     private val backgroundMediaScriptHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
     private val shareBridgeScriptHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
@@ -1668,6 +1674,7 @@ class WebViewManager(
             installKernelFlavorDocumentStart(this)
             installSafeAreaDocumentStart(this, config)
             installImageRepairDocumentStart(this, config.javaScriptEnabled && config.enableImageRepair)
+            configureTapKeyboard(this, config.javaScriptEnabled && config.keyboardOnEditorTapOnly)
 
             if (config.enablePrivateNetworkBridge || config.enableCorsBypass) {
                 installPrivateNetworkApiBridge(this, config)
@@ -2344,6 +2351,9 @@ class WebViewManager(
                 }
 
                 val startBatch = StringBuilder()
+                if (view != null && config.javaScriptEnabled && config.keyboardOnEditorTapOnly && tapKeyboardHandlers[view] == null) {
+                    startBatch.append(tapKeyboardScript)
+                }
                 if (config.javaScriptEnabled) {
                     startBatch.append("try{").append(SafeAreaInsetsBridge.DOCUMENT_START_SCRIPT)
                         .append("}catch(e){};\n")
@@ -2419,6 +2429,9 @@ class WebViewManager(
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
+                if (view != null && config.javaScriptEnabled && config.keyboardOnEditorTapOnly && tapKeyboardHandlers[view] == null) {
+                    view.evaluateJavascript(tapKeyboardScript, null)
+                }
                 view?.let { speechBridges[it]?.injectFallback(it) }
                 currentMainFrameUrl = url ?: currentMainFrameUrl
                 val elapsed = System.currentTimeMillis() - diagPageStartTime
@@ -3116,6 +3129,7 @@ class WebViewManager(
         pagePhaseExecutionState.remove(webView)
         safeAreaScriptHandlers.remove(webView)?.let { handler -> runCatching { handler.remove() } }
         imageRepairScriptHandlers.remove(webView)?.let { handler -> runCatching { handler.remove() } }
+        tapKeyboardHandlers.remove(webView)?.remove()
         safeAreaInstalledWebViews.remove(webView)
         managedWebViews.remove(webView)
         primeUserActivationDone.remove(webView)
@@ -4196,6 +4210,21 @@ class WebViewManager(
         CloudflareCompat.exemptChallengeFrames(script),
         setOf("*")
     )
+
+    private fun configureTapKeyboard(webView: WebView, enabled: Boolean) {
+        if (!enabled) {
+            if (webView in tapKeyboardHandlers) {
+                tapKeyboardHandlers.remove(webView)?.remove()
+                webView.evaluateJavascript("if(typeof window.__wtaTapKeyboardPolicy==='function')window.__wtaTapKeyboardPolicy()", null)
+            }
+            return
+        }
+        if (webView !in tapKeyboardHandlers) {
+            tapKeyboardHandlers[webView] = if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                addDocumentStartExceptChallenges(webView, tapKeyboardScript, setOf("*"))
+            } else null
+        }
+    }
 
     private fun installImageRepairDocumentStart(webView: WebView, enabled: Boolean) {
         if (!enabled) {

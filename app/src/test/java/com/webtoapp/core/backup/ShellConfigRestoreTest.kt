@@ -104,7 +104,8 @@ class ShellConfigRestoreTest {
                 downloadLocationMode = DownloadLocationMode.APP_PRIVATE,
                 longPressMenuEnabled = true,
                 longPressMenuStyle = LongPressMenuStyle.FULL,
-                pageZoomPercent = 80,
+                pageZoomPercent = 77,
+                keyboardOnEditorTapOnly = true,
                 viewportMode = ViewportMode.CUSTOM,
                 customViewportWidth = 1280,
                 initialScale = 90,
@@ -165,7 +166,8 @@ class ShellConfigRestoreTest {
         assertThat(restored.keyboardAdjustMode).isEqualTo(KeyboardAdjustMode.NOTHING)
         assertThat(restored.downloadLocationMode).isEqualTo(DownloadLocationMode.APP_PRIVATE)
         assertThat(restored.longPressMenuStyle).isEqualTo(LongPressMenuStyle.FULL)
-        assertThat(restored.pageZoomPercent).isEqualTo(80)
+        assertThat(restored.pageZoomPercent).isEqualTo(77)
+        assertThat(restored.keyboardOnEditorTapOnly).isTrue()
         assertThat(restored.viewportMode).isEqualTo(ViewportMode.CUSTOM)
         assertThat(restored.customViewportWidth).isEqualTo(1280)
         assertThat(restored.initialScale).isEqualTo(90)

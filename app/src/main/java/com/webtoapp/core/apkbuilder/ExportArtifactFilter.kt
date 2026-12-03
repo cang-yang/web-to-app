@@ -59,7 +59,9 @@ internal fun editorOnlyAsset(
 
     if (entryName.startsWith("assets/nodejs_runtime/") && appType != "NODEJS_APP") return true
 
-    if (entryName.startsWith("assets/web_extensions/") && engineType != "GECKOVIEW") return true
+    if (entryName.startsWith("assets/web_extensions/") && engineType != "GECKOVIEW") {
+        return entryName != "assets/web_extensions/wta_tap_keyboard/policy.js"
+    }
 
     if (entryName.startsWith("res/") && entryName.endsWith(".js") && !browserDisguiseEnabled) return true
 

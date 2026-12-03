@@ -20,7 +20,7 @@ class WebViewConfigBooleanCoverageTest {
         val listedFields = setOf(
             "javaScriptEnabled", "domStorageEnabled", "allowFileAccess", "allowContentAccess",
             "cacheEnabled", "clearBrowsingDataOnLaunch", "clientCertificateAuthEnabled",
-            "zoomEnabled", "desktopMode",
+            "zoomEnabled", "desktopMode", "keyboardOnEditorTapOnly",
             "browserToolbarEnabled", "hideToolbar", "toolbarShowTitle", "toolbarShowUrl",
             "toolbarShowBack", "toolbarShowForward", "toolbarShowRefresh",
             "toolbarShowConsole", "toolbarShowFind",
@@ -180,7 +180,7 @@ class WebViewConfigBooleanCoverageTest {
                 mediaAlbumName = "Novels",
                 blobInterceptThresholdMb = 10,
                 screenAwakeTimeoutMinutes = 15,
-                pageZoomPercent = 125,
+                pageZoomPercent = 77,
                 fullscreenContentPaddingDp = 16,
                 fullscreenContentPaddingTopDp = 24,
                 fullscreenContentPaddingBottomDp = 8,
@@ -216,7 +216,7 @@ class WebViewConfigBooleanCoverageTest {
         readShell("mediaAlbumName", "Novels")
         readShell("blobInterceptThresholdMb", 10)
         readShell("screenAwakeTimeoutMinutes", 15)
-        readShell("pageZoomPercent", 125)
+        readShell("pageZoomPercent", 77)
         readShell("fullscreenContentPaddingDp", 16)
         readShell("fullscreenContentPaddingTopDp", 24)
         readShell("fullscreenContentPaddingBottomDp", 8)
@@ -333,6 +333,7 @@ class WebViewConfigBooleanCoverageTest {
             enableKernelDisguise = bool("enableKernelDisguise"),
             enableImageRepair = bool("enableImageRepair"),
             enableScrollMemory = bool("enableScrollMemory"),
+            keyboardOnEditorTapOnly = bool("keyboardOnEditorTapOnly"),
             enableBackStatePreservation = bool("enableBackStatePreservation"),
             resumeLastPageOnLaunch = bool("resumeLastPageOnLaunch"),
             followSystemDarkMode = bool("followSystemDarkMode"),

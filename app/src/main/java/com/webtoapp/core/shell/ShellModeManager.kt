@@ -1258,6 +1258,8 @@ data class WebViewShellConfig(
 
     @SerializedName("pageZoomPercent")
     val pageZoomPercent: Int = 100,
+    @SerializedName("keyboardOnEditorTapOnly")
+    val keyboardOnEditorTapOnly: Boolean = false,
 
     @SerializedName("viewportMode")
     val viewportMode: String = "DEFAULT",
