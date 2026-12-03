@@ -1048,6 +1048,7 @@ object Strings {
     val console: String get() = StringsA.console
     val pageZoomLabel: String get() = StringsA.pageZoomLabel
     val keyboardOnEditorTapOnly: String get() = StringsA.keyboardOnEditorTapOnly
+    val discordPhoneLayout: String get() = StringsA.discordPhoneLayout
     val pageZoomReset: String get() = StringsA.pageZoomReset
     val pageZoomSettingLabel: String get() = StringsA.pageZoomSettingLabel
     val pageZoomSettingHint: String get() = StringsA.pageZoomSettingHint

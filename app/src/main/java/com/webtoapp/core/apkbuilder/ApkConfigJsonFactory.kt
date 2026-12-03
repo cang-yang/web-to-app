@@ -228,6 +228,7 @@ internal object ApkConfigJsonFactory {
         "initialScale" to webViewBehavior.initialScale,
         "pageZoomPercent" to webViewBehavior.pageZoomPercent,
         "keyboardOnEditorTapOnly" to webViewBehavior.keyboardOnEditorTapOnly,
+        "discordPhoneLayout" to webViewBehavior.discordPhoneLayout,
         "viewportMode" to webViewBehavior.viewportMode,
         "customViewportWidth" to webViewBehavior.customViewportWidth,
         "newWindowBehavior" to webViewBehavior.newWindowBehavior,

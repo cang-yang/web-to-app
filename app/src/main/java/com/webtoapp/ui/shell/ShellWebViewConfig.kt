@@ -92,6 +92,7 @@ fun buildWebViewConfig(config: ShellConfig): WebViewConfig {
         initialScale = config.webViewConfig.initialScale,
         pageZoomPercent = config.webViewConfig.pageZoomPercent,
         keyboardOnEditorTapOnly = config.webViewConfig.keyboardOnEditorTapOnly,
+        discordPhoneLayout = config.webViewConfig.discordPhoneLayout,
         viewportMode = try { com.webtoapp.data.model.ViewportMode.valueOf(config.webViewConfig.viewportMode) } catch (e: Exception) { com.webtoapp.data.model.ViewportMode.DEFAULT },
         customViewportWidth = config.webViewConfig.customViewportWidth,
         newWindowBehavior = try { com.webtoapp.data.model.NewWindowBehavior.valueOf(config.webViewConfig.newWindowBehavior) } catch (e: Exception) { com.webtoapp.data.model.NewWindowBehavior.SAME_WINDOW },

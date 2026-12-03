@@ -390,6 +390,7 @@ internal fun ShellConfig.toRestoredWebApp(): WebApp {
             initialScale = wv.initialScale,
             pageZoomPercent = wv.pageZoomPercent,
             keyboardOnEditorTapOnly = wv.keyboardOnEditorTapOnly,
+            discordPhoneLayout = wv.discordPhoneLayout,
             viewportMode = enumOrDefault(wv.viewportMode, ViewportMode.DEFAULT),
             customViewportWidth = wv.customViewportWidth,
             newWindowBehavior = enumOrDefault(wv.newWindowBehavior, NewWindowBehavior.SAME_WINDOW),

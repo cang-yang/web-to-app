@@ -102,6 +102,9 @@ android {
     flavorDimensions += "distribution"
     productFlavors {
         create("standard") {
+            if (providers.gradleProperty("discordForkInstall").orNull == "true") {
+                applicationIdSuffix = ".cangyang"
+            }
         }
         create("gplay") {
             applicationId = "shiaho.webtoapp"

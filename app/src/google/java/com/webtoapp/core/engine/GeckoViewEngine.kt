@@ -670,6 +670,8 @@ class GeckoViewEngine(
     private var nativeBridgeReady = false
     private var tappedLinksReady = true
     private var tapKeyboardReady = true
+    private val discordLayout by lazy { com.webtoapp.core.webview.DiscordPhoneLayout(context) }
+    private var layoutUrl: String? = null
     private var pendingLoadUrl: String? = null
     private var pluginsEnabled = false
     private var pluginPayloads: List<com.webtoapp.core.plugin.PluginSession.Resolved> = emptyList()
@@ -1889,6 +1891,7 @@ class GeckoViewEngine(
         session.progressDelegate = object : GeckoSession.ProgressDelegate {
             override fun onPageStart(session: GeckoSession, url: String) {
                 if (!url.startsWith("javascript:")) {
+                    layoutUrl = null
                     pageZoomInjectedUrl = null
                     backgroundMediaInjectedUrl = null
                     pluginInjectedUrl = null
@@ -1901,6 +1904,13 @@ class GeckoViewEngine(
                 if (success) {
                     injectBackgroundMediaScript(currentUrl)
                     injectPageZoomIfNeeded(currentUrl)
+                    val cfg = lastConfig
+                    if (layoutUrl != currentUrl && cfg != null) {
+                        discordLayout.forPage(cfg.javaScriptEnabled && cfg.discordPhoneLayout, currentUrl)?.let {
+                            layoutUrl = currentUrl
+                            evaluateJavascript(it, null)
+                        }
+                    }
                     injectPagePluginsIfNeeded(currentUrl)
                 }
             }

@@ -142,6 +142,7 @@ data class ApkConfig(
     val initialScale: Int get() = webViewBehavior.initialScale
     val pageZoomPercent: Int get() = webViewBehavior.pageZoomPercent
     val keyboardOnEditorTapOnly: Boolean get() = webViewBehavior.keyboardOnEditorTapOnly
+    val discordPhoneLayout: Boolean get() = webViewBehavior.discordPhoneLayout
     val viewportMode: String get() = webViewBehavior.viewportMode
     val customViewportWidth: Int get() = webViewBehavior.customViewportWidth
     val newWindowBehavior: String get() = webViewBehavior.newWindowBehavior
@@ -541,6 +542,7 @@ data class WebViewBehaviorBlock(
     val initialScale: Int = 0,
     val pageZoomPercent: Int = 100,
     val keyboardOnEditorTapOnly: Boolean = false,
+    val discordPhoneLayout: Boolean = false,
     val viewportMode: String = "DEFAULT",
     val customViewportWidth: Int = 0,
     val newWindowBehavior: String = "SAME_WINDOW",

@@ -56,6 +56,7 @@ class WebViewManager(
     private val cloudflareCompatScriptHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
     private val imageRepairScriptHandlers = java.util.WeakHashMap<WebView, ScriptHandler>()
     private val tapKeyboardHandlers = java.util.WeakHashMap<WebView, ScriptHandler?>()
+    private val discordPhoneLayout = DiscordPhoneLayout(context)
     private val tapKeyboardScript by lazy {
         val policy = context.assets.open("web_extensions/wta_tap_keyboard/policy.js")
             .bufferedReader().use { it.readText() }
@@ -2429,6 +2430,9 @@ class WebViewManager(
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
+                discordPhoneLayout.forPage(config.javaScriptEnabled && config.discordPhoneLayout, url)?.let {
+                    view?.evaluateJavascript(it, null)
+                }
                 if (view != null && config.javaScriptEnabled && config.keyboardOnEditorTapOnly && tapKeyboardHandlers[view] == null) {
                     view.evaluateJavascript(tapKeyboardScript, null)
                 }

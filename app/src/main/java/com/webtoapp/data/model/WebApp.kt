@@ -334,6 +334,7 @@ data class WebViewConfig(
     val initialScale: Int = 0,
     val pageZoomPercent: Int = 100,
     val keyboardOnEditorTapOnly: Boolean = false,
+    val discordPhoneLayout: Boolean = false,
     val viewportMode: ViewportMode = ViewportMode.DEFAULT,
     val customViewportWidth: Int = 0,
     val newWindowBehavior: NewWindowBehavior = NewWindowBehavior.SAME_WINDOW,

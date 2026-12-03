@@ -4436,6 +4436,7 @@ private fun WebApp.buildWebViewBehaviorBlock(): WebViewBehaviorBlock {
     initialScale = webViewConfig.initialScale,
     pageZoomPercent = webViewConfig.pageZoomPercent,
     keyboardOnEditorTapOnly = webViewConfig.keyboardOnEditorTapOnly,
+    discordPhoneLayout = webViewConfig.discordPhoneLayout,
     viewportMode = webViewConfig.viewportMode.name,
     customViewportWidth = webViewConfig.customViewportWidth,
     newWindowBehavior = webViewConfig.newWindowBehavior.name,

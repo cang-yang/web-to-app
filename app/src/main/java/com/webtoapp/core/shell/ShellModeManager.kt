@@ -1260,6 +1260,8 @@ data class WebViewShellConfig(
     val pageZoomPercent: Int = 100,
     @SerializedName("keyboardOnEditorTapOnly")
     val keyboardOnEditorTapOnly: Boolean = false,
+    @SerializedName("discordPhoneLayout")
+    val discordPhoneLayout: Boolean = false,
 
     @SerializedName("viewportMode")
     val viewportMode: String = "DEFAULT",

@@ -20,7 +20,7 @@ class WebViewConfigBooleanCoverageTest {
         val listedFields = setOf(
             "javaScriptEnabled", "domStorageEnabled", "allowFileAccess", "allowContentAccess",
             "cacheEnabled", "clearBrowsingDataOnLaunch", "clientCertificateAuthEnabled",
-            "zoomEnabled", "desktopMode", "keyboardOnEditorTapOnly",
+            "zoomEnabled", "desktopMode", "keyboardOnEditorTapOnly", "discordPhoneLayout",
             "browserToolbarEnabled", "hideToolbar", "toolbarShowTitle", "toolbarShowUrl",
             "toolbarShowBack", "toolbarShowForward", "toolbarShowRefresh",
             "toolbarShowConsole", "toolbarShowFind",
@@ -334,6 +334,7 @@ class WebViewConfigBooleanCoverageTest {
             enableImageRepair = bool("enableImageRepair"),
             enableScrollMemory = bool("enableScrollMemory"),
             keyboardOnEditorTapOnly = bool("keyboardOnEditorTapOnly"),
+            discordPhoneLayout = bool("discordPhoneLayout"),
             enableBackStatePreservation = bool("enableBackStatePreservation"),
             resumeLastPageOnLaunch = bool("resumeLastPageOnLaunch"),
             followSystemDarkMode = bool("followSystemDarkMode"),

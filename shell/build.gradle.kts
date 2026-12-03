@@ -398,6 +398,7 @@ val syncShellRuntimeAssets by tasks.registering(Copy::class) {
         include("php_router_server.php")
 
         include("web_extensions/**")
+        include("site_layouts/**")
     }
 
     into(layout.buildDirectory.dir("generated/shellRuntimeAssets"))

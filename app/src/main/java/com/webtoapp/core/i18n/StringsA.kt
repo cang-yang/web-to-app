@@ -13025,6 +13025,19 @@ object StringsA {
         AppLanguage.KOREAN -> "콘솔"
     }
 
+    val discordPhoneLayout: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "Discord 手机布局"
+        AppLanguage.ENGLISH -> "Discord phone layout"
+        AppLanguage.ARABIC -> "تخطيط Discord للهاتف"
+        AppLanguage.PORTUGUESE -> "Layout móvel do Discord"
+        AppLanguage.SPANISH -> "Diseño móvil de Discord"
+        AppLanguage.FRENCH -> "Disposition mobile de Discord"
+        AppLanguage.GERMAN -> "Discord-Handylayout"
+        AppLanguage.RUSSIAN -> "Мобильный интерфейс Discord"
+        AppLanguage.JAPANESE -> "Discord のスマートフォン表示"
+        AppLanguage.KOREAN -> "Discord 휴대전화 레이아웃"
+    }
+
     val keyboardOnEditorTapOnly: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "仅点按输入框时弹出键盘"
         AppLanguage.ENGLISH -> "Show keyboard only when tapping a text field"

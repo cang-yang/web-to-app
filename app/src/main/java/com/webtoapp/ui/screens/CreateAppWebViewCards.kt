@@ -1034,6 +1034,13 @@ fun BrowserAdvancedConfigCard(
                             )
                             WtaSectionDivider()
                             WtaToggleRow(
+                                title = Strings.discordPhoneLayout,
+                                checked = config.discordPhoneLayout,
+                                enabled = config.javaScriptEnabled,
+                                onCheckedChange = { onConfigChange(config.copy(discordPhoneLayout = it)) }
+                            )
+                            WtaSectionDivider()
+                            WtaToggleRow(
                                 title = Strings.fullscreenVideoSetting,
                                 checked = config.fullscreenEnabled,
                                 onCheckedChange = { onConfigChange(config.copy(fullscreenEnabled = it)) }
